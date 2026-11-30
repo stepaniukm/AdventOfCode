@@ -107,7 +107,7 @@ fn get_max_num(line: List(#(Int, Int)), current_num: List(#(Int, Int))) -> Int {
 }
 
 fn first_missing_index(indexes: List(Int), max_index: Int) {
-  let full_range = list.range(0, max_index) |> list.reverse
+  let full_range = int.range(0, max_index, [], list.prepend) |> list.reverse
 
   list.find(full_range, fn(i) { list.contains(indexes, i - 1) |> bool.negate })
   |> result.unwrap(-1)

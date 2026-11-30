@@ -24,9 +24,9 @@ pub fn part1(input: List(String), take: Int) -> Int {
     })
 
   let distances =
-    list.range(0, input_length - 1)
+    int.range(0, input_length - 1, [], list.prepend)
     |> list.fold(dict.new(), fn(acc, i) {
-      list.range(i + 1, input_length)
+      int.range(i+1, input_length, [], list.prepend)
       |> list.fold(acc, fn(inner_acc, j) {
         let pos_i = dict.get(triples_dict, i) |> result.unwrap(#(0, 0, 0))
         let pos_j = dict.get(triples_dict, j) |> result.unwrap(#(0, 0, 0))
@@ -113,9 +113,9 @@ pub fn part2(input: List(String)) -> Int {
     })
 
   let distances =
-    list.range(0, input_length - 1)
+    int.range(0, input_length - 1, [], list.prepend)
     |> list.fold(dict.new(), fn(acc, i) {
-      list.range(i + 1, input_length)
+      int.range(i+1, input_length, [], list.prepend)
       |> list.fold(acc, fn(inner_acc, j) {
         let pos_i = dict.get(triples_dict, i) |> result.unwrap(#(0, 0, 0))
         let pos_j = dict.get(triples_dict, j) |> result.unwrap(#(0, 0, 0))
@@ -142,7 +142,7 @@ pub fn part2(input: List(String)) -> Int {
     |> list.sort(fn(a, b) { float.compare(a.1, b.1) })
 
   let c =
-    list.range(2, list.length(distances_sorted))
+    int.range(2, list.length(distances_sorted), [], list.prepend)
     |> list.find(fn(x) {
       echo x
       let circuits = get_circuits(distances_sorted |> list.take(x))

@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/dict
 import gleam/list
 import gleam/result
@@ -20,9 +21,9 @@ pub fn part1(input: List(String)) -> Int {
     })
 
   let final_map =
-    list.range(0, list.length(input))
+    int.range(0, list.length(input), [], list.prepend)
     |> list.fold(map, fn(acc, row_index) {
-      list.range(0, first_line_length)
+      int.range(0, first_line_length, [], list.prepend)
       |> list.fold(acc, fn(inner_acc, column_index) {
         let current_pos = #(column_index, row_index)
         let current_value =
@@ -103,9 +104,9 @@ pub fn part2(input: List(String)) -> Int {
     })
 
   let final_map =
-    list.range(0, input_length)
+    int.range(0, input_length, [], list.prepend)
     |> list.fold(map, fn(acc, row_index) {
-      list.range(0, first_line_length)
+      int.range(0, first_line_length, [], list.prepend)
       |> list.fold(acc, fn(inner_acc, column_index) {
         let current_pos = #(column_index, row_index)
         let current_value =
