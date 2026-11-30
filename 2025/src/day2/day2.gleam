@@ -13,7 +13,7 @@ pub fn part1(input: List(String)) -> Int {
       string.split(r, "-")
       |> list.map(fn(b) { int.parse(b) |> result.unwrap(0) })
     case bounds {
-      [start, end] -> list.range(start, end)
+      [start, end] -> int.range(start, end, [], list.prepend)
       _ -> []
     }
   })
@@ -22,7 +22,7 @@ pub fn part1(input: List(String)) -> Int {
     use <- bool.guard(when: string.length(num_string) % 2 != 0, return: acc)
 
     let half = string.length(num_string) / 2
-    let window_ranges = list.range(1, half)
+    let window_ranges = int.range(1, half, [], list.prepend)
     let possible_strings =
       list.any(window_ranges, fn(wr) {
         let strings = string.split(num_string, "") |> list.sized_chunk(wr)
@@ -56,14 +56,14 @@ pub fn part2(input: List(String)) -> Int {
       string.split(r, "-")
       |> list.map(fn(b) { int.parse(b) |> result.unwrap(0) })
     case bounds {
-      [start, end] -> list.range(start, end)
+      [start, end] -> int.range(start, end, [], list.prepend)
       _ -> []
     }
   })
   |> list.fold(0, fn(acc, num) {
     let num_string = int.to_string(num)
     let half = string.length(num_string) / 2
-    let window_ranges = list.range(1, half)
+    let window_ranges = int.range(1, half, [], list.prepend)
     let possible_strings =
       list.any(window_ranges, fn(wr) {
         let strings = string.split(num_string, "") |> list.sized_chunk(wr)

@@ -21,9 +21,9 @@ pub fn part1(input: List(String)) -> Int {
     })
 
   let max_area =
-    list.range(0, input_length - 2)
+    int.range(0, input_length - 2, [], list.prepend)
     |> list.fold(0, fn(acc, i) {
-      list.range(i + 1, input_length - 1)
+      int.range(i + 1, input_length - 1, [], list.prepend)
       |> list.fold(acc, fn(inner_acc, j) {
         let p1 = dict.get(points, i) |> result.unwrap(#(0, 0))
         let p2 = dict.get(points, j) |> result.unwrap(#(0, 0))
@@ -129,9 +129,9 @@ pub fn part2(input: List(String)) -> Int {
   }
 
   let max_area =
-    list.range(0, input_length - 2)
+    int.range(0, input_length - 2, [], list.prepend)
     |> list.fold(0, fn(acc, i) {
-      list.range(i + 1, input_length - 1)
+      int.range(i + 1, input_length - 1, [], list.prepend)
       |> list.fold(acc, fn(inner_acc, j) {
         let p1 = list.drop(points, i) |> list.first |> result.unwrap(#(0, 0))
         let p2 = list.drop(points, j) |> list.first |> result.unwrap(#(0, 0))
