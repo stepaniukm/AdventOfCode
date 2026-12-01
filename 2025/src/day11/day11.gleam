@@ -1,4 +1,5 @@
 import gleam/dict
+import gleam/int
 import gleam/list
 import gleam/option
 import gleam/result
@@ -47,64 +48,17 @@ pub fn part2(input: List(String)) -> Int {
       dict.insert(acc, node, edges)
     })
 
-  let encoded_graph = encode_graph(graph)
+  let a = "fft"
+  let b = "dac"
+  let count =
+    paths(graph, "svr", a)
+    * paths(graph, a, b)
+    * paths(graph, b, "out")
+    + paths(graph, "svr", b)
+    * paths(graph, b, a)
+    * paths(graph, a, "out")
 
-  echo encoded_graph
-
-  0
-
-//   let paths =
-//     get_all_paths(
-//       graph,
-//       "svr",
-//       "svr",
-//       "out",
-//       set.new(),
-//       option.Some(set.from_list(["dac", "fft"])),
-//     )
-//
-//   paths |> set.size
-}
-
-pub fn encode_graph(graph: dict.Dict(String, List(String))) -> dict.Dict(Int, List(Int)) {
-  let node_to_int =
-    graph
-    |> dict.keys
-    |> list.sort(fn(a, b) { string.compare(a, b) })
-    |> list.fold(dict.new(), fn(acc, node) {
-      let index = acc |> dict.size
-      dict.insert(acc, node, index)
-    })
-
-  let encoded =
-    graph
-    |> dict.to_list
-    |> list.map(fn(a) {
-      let #(node, edges) = a
-      let node_index = node_to_int |> dict.get(node) |> result.unwrap(0)
-      let edge_indices = edges |> list.map(fn(edge) { node_to_int |> dict.get(edge) |> result.unwrap(0)})
-
-      #(node_index, edge_indices)
-    })
-    |> dict.from_list
-
-    encoded
-}
-
-pub fn decode_graph(encoded: dict.Dict(Int, List(Int)), int_to_node: dict.Dict(Int, String)) -> dict.Dict(String, List(String)) {
-  let decoded =
-    encoded
-    |> dict.to_list
-    |> list.map(fn(a) {
-      let #(node_index, edge_indices) = a
-      let node = int_to_node |> dict.get(node_index) |> result.unwrap("")
-      let edges = edge_indices |> list.map(fn(edge_index) { int_to_node |> dict.get(edge_index) |> result.unwrap("") })
-
-      #(node, edges)
-    })
-    |> dict.from_list
-
-  decoded
+  count
 }
 
 fn get_all_paths(
@@ -160,4 +114,36 @@ fn get_all_paths(
       new_set
     }
   }
+}
+
+fn count_paths(
+  graph: dict.Dict(String, List(String)),
+  from: String,
+  to: String,
+  memo: dict.Dict(String, Int),
+) -> #(Int, dict.Dict(String, Int)) {
+  case from == to {
+    True -> #(1, memo)
+    False ->
+      case dict.get(memo, from) {
+        Ok(n) -> #(n, memo)
+        Error(_) -> {
+          let #(total, memo) =
+            graph
+            |> dict.get(from)
+            |> result.unwrap([])
+            |> list.fold(#(0, memo), fn(acc, next) {
+              let #(sum, memo) = acc
+              let #(n, memo) = count_paths(graph, next, to, memo)
+              #(sum + n, memo)
+            })
+          #(total, dict.insert(memo, from, total))
+        }
+      }
+  }
+}
+
+fn paths(graph, from: String, to: String) -> Int {
+  let #(n, _) = count_paths(graph, from, to, dict.new())
+  n
 }
