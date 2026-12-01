@@ -23,8 +23,6 @@ pub fn part1(input: List(String)) -> Int {
       dict.insert(acc, node, edges)
     })
 
-  echo graph
-
   let all_paths =
     get_all_paths(graph, "you", "you", "out", set.new(), option.None)
 
@@ -69,21 +67,18 @@ fn get_all_paths(
   processed: set.Set(String),
   requirements: option.Option(set.Set(String)),
 ) -> set.Set(String) {
-  echo path
   case current == end {
     True -> {
       case requirements {
         option.Some(reqs) -> {
           case set.is_subset(reqs, processed) {
             True -> {
-              echo "Found path: " <> path
               set.new() |> set.insert(path)
             }
             False -> set.new()
           }
         }
         option.None -> {
-          echo "Found path: " <> path
           set.new() |> set.insert(path)
         }
       }
