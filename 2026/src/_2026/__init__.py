@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from .day1.day1 import part2
+from .day2.day2 import part2
 
 
 def main() -> None:
-    input_path = Path(__file__).parent / "day1" / "input.txt"
+    input_path = Path(__file__).parent / "day2" / "input.txt"
     with input_path.open() as input_file:
         input = parse_input(input_file.read())
     result = part2(input)
